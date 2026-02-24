@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Sign Up — Sidhu Punjabi Restaurant</title>
+    <meta name="description"
+        content="Login or create an account at Sidhu Punjabi Restaurant to track orders, manage reservations and more.">
+    <link rel="stylesheet" href="../styles/global.css">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(ellipse at 30% 50%, rgba(155, 27, 48, 0.2) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+                var(--bg-primary);
+            padding: 20px;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .auth-logo a {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .auth-logo-icon {
+            font-size: 2.5rem;
+        }
+
+        .auth-logo-title {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+
+        .auth-logo-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .auth-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 2px solid var(--border-gold);
+            margin-bottom: 32px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 14px;
+            text-align: center;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .auth-tab.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        .auth-form {
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .social-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-family: var(--font-body);
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .social-btn:hover {
+            border-color: var(--gold);
+            color: var(--text-primary);
+        }
+
+        .social-btn .s-icon {
+            font-size: 1.2rem;
+        }
+
+        .divider-text {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-bottom: 24px;
+        }
+
+        .divider-text::before,
+        .divider-text::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-gold);
+        }
+
+        .auth-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .auth-link a {
+            color: var(--gold);
+        }
+
+        .password-field {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .strength-bar {
+            height: 4px;
+            border-radius: 4px;
+            margin-top: 6px;
+            transition: var(--transition);
+        }
+
+        .strength-text {
+            font-size: 0.75rem;
+            margin-top: 4px;
+        }
+
+        .forgot-link {
+            font-size: 0.8rem;
+            color: var(--gold);
+            display: block;
+            text-align: right;
+            margin-top: -8px;
+            margin-bottom: 16px;
+        }
+
+        .back-home {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .back-home a {
+            color: var(--gold);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-logo">
+            <a href="../../index.html">
+                <div class="auth-logo-icon">🍛</div>
+                <div>
+                    <div class="auth-logo-title">Sidhu Punjabi</div>
+                    <div class="auth-logo-sub">Restaurant</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchTab('login')">Login</div>
+                <div class="auth-tab" onclick="switchTab('register')">Create Account</div>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <div class="auth-form active" id="login-form">
+                <div class="social-btns">
+                    <button class="social-btn" onclick="socialAuth('google')"><span class="s-icon">🔵</span> Continue
+                        with Google</button>
+                    <button class="social-btn" onclick="socialAuth('facebook')"><span class="s-icon">📘</span> Continue
+                        with Facebook</button>
+                </div>
+                <div class="divider-text">or login with email</div>
+                <div class="form-group">
+                    <label class="form-label">Email Address *</label>
+                    <input type="email" id="login-email" class="form-control" placeholder="your@email.com"
+                        autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password *</label>
+                    <div class="password-field">
+                        <input type="password" id="login-password" class="form-control" placeholder="Your password"
+                            autocomplete="current-password">
+                        <button type="button" class="password-toggle"
+                            onclick="togglePassword('login-password',this)">👁️</button>
+                    </div>
+                </div>
+                <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+                <div class="form-group" style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+                    <input type="checkbox" id="remember-me" style="accent-color:var(--gold);width:16px;height:16px">
+                    <label for="remember-me"
+                        style="font-size:0.85rem;color:var(--text-secondary);cursor:pointer">Remember me for 30
+                        days</label>
+                </div>
+                <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="handleLogin()"
+                    id="login-btn">🔐 Login</button>
+                <div class="auth-link">Don't have an account? <a href="#"
+                        onclick="switchTab('register');return false;">Sign up now</a></div>
+            </div>
+
+            <!-- REGISTER FORM -->
+            <div class="auth-form" id="register-form">
+                <div class="form-group">
+                    <label class="form-label">Full Name *</label>
+                    <input type="text" id="reg-name" class="form-control" placeholder="Your full name"
+                        autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address *</label>
+                    <input type="email" id="reg-email" class="form-control" placeholder="your@email.com"
+                        autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number *</label>
+                    <input type="tel" id="reg-phone" class="form-control" placeholder="+91 98765 43210"
+                        autocomplete="tel">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password *</label>
+                    <div class="password-field">
+                        <input type="password" id="reg-password" class="form-control"
+                            placeholder="Create a strong password" oninput="checkStrength(this.value)"
+                            autocomplete="new-password">
+                        <button type="button" class="password-toggle"
+                            onclick="togglePassword('reg-password',this)">👁️</button>
+                    </div>
+                    <div class="strength-bar" id="strength-bar" style="background:var(--border-gold)"></div>
+                    <div class="strength-text" id="strength-text"></div>
+                </div>
+                <div class="form-group" style="display:flex;align-items:flex-start;gap:10px;margin-bottom:20px">
+                    <input type="checkbox" id="agree-terms"
+                        style="accent-color:var(--gold);width:16px;height:16px;margin-top:2px;flex-shrink:0">
+                    <label for="agree-terms"
+                        style="font-size:0.82rem;color:var(--text-secondary);cursor:pointer;line-height:1.5">I agree to
+                        the <a href="#" style="color:var(--gold)">Terms of Service</a> and <a href="#"
+                            style="color:var(--gold)">Privacy Policy</a></label>
+                </div>
+                <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="handleRegister()"
+                    id="register-btn">🚀 Create Account</button>
+                <div class="auth-link">Already have an account? <a href="#"
+                        onclick="switchTab('login');return false;">Login here</a></div>
+            </div>
+        </div>
+
+        <div class="back-home">← <a href="../../index.html">Back to Home</a></div>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script>
+        if (Auth.isLoggedIn()) window.location.href = '../../index.html';
+
+        function switchTab(tab) {
+            document.querySelectorAll('.auth-tab').forEach((t, i) => t.classList.toggle('active', (i === 0 && tab === 'login') || (i === 1 && tab === 'register')));
+            document.getElementById('login-form').classList.toggle('active', tab === 'login');
+            document.getElementById('register-form').classList.toggle('active', tab === 'register');
+        }
+
+        function togglePassword(id, btn) {
+            const inp = document.getElementById(id);
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+            btn.textContent = inp.type === 'password' ? '👁️' : '🙈';
+        }
+
+        function checkStrength(pw) {
+            const bar = document.getElementById('strength-bar');
+            const txt = document.getElementById('strength-text');
+            let score = 0;
+            if (pw.length >= 8) score++;
+            if (/[A-Z]/.test(pw)) score++;
+            if (/[0-9]/.test(pw)) score++;
+            if (/[^A-za-z0-9]/.test(pw)) score++;
+            const configs = [{ w: '25%', c: 'var(--crimson)', t: 'Weak' }, { w: '50%', c: 'var(--saffron)', t: 'Fair' }, { w: '75%', c: '#f59e0b', t: 'Good' }, { w: '100%', c: '#22c55e', t: 'Strong' }];
+            if (score > 0) { const cfg = configs[score - 1]; bar.style.background = cfg.c; bar.style.width = cfg.w; txt.textContent = cfg.t; txt.style.color = cfg.c; }
+            else { bar.style.width = '0'; txt.textContent = ''; }
+        }
+
+        async function handleLogin() {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            if (!email || !password) { Toast.show('Please fill in all fields', 'error'); return; }
+            const btn = document.getElementById('login-btn');
+            btn.innerHTML = '⏳ Logging in...'; btn.disabled = true;
+            try {
+                const res = await API.post('/auth/login', { email, password });
+                Auth.setAuth(res.token, res.data);
+                Toast.show(`Welcome back, ${res.data.name?.split(' ')[0]}! 🎉`, 'success');
+                const redirect = new URLSearchParams(window.location.search).get('redirect') || '../../index.html';
+                setTimeout(() => window.location.href = redirect, 800);
+            } catch (err) {
+                // Demo: local login
+                const demoUsers = [{ email: 'admin@sidhu.com', password: 'admin123', name: 'Admin Sidhu', role: 'admin' }, { email: 'kitchen@sidhu.com', password: 'kitchen123', name: 'Chef Rajveer', role: 'kitchen' }, { email: 'delivery@sidhu.com', password: 'delivery123', name: 'Ravi Kumar', role: 'delivery' }, { email: 'user@sidhu.com', password: 'user123', name: 'Priya Sharma', role: 'customer' }];
+                const user = demoUsers.find(u => u.email === email && u.password === password);
+                if (user) {
+                    Auth.setAuth('demo-token-123', user);
+                    Toast.show(`Welcome, ${user.name}! 🎉`, 'success');
+                    const redirect = new URLSearchParams(window.location.search).get('redirect');
+                    setTimeout(() => { window.location.href = redirect || (user.role === 'admin' ? '../admin/dashboard.html' : user.role === 'kitchen' ? '../kitchen/dashboard.html' : user.role === 'delivery' ? '../delivery/dashboard.html' : '../../index.html'); }, 800);
+                } else {
+                    Toast.show(err.message || 'Invalid credentials', 'error');
+                    btn.innerHTML = '🔐 Login'; btn.disabled = false;
+                }
+            }
+        }
+
+        async function handleRegister() {
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const password = document.getElementById('reg-password').value;
+            if (!document.getElementById('agree-terms').checked) { Toast.show('Please agree to terms', 'error'); return; }
+            if (!name || !email || !phone || !password) { Toast.show('Please fill all fields', 'error'); return; }
+            if (password.length < 6) { Toast.show('Password must be at least 6 characters', 'error'); return; }
+            const btn = document.getElementById('register-btn');
+            btn.innerHTML = '⏳ Creating Account...'; btn.disabled = true;
+            try {
+                const res = await API.post('/auth/register', { name, email, phone, password });
+                Auth.setAuth(res.token, res.data);
+                Toast.show('Account created! Welcome to Sidhu Punjabi 🎉', 'success');
+                setTimeout(() => window.location.href = '../../index.html', 800);
+            } catch (err) {
+                Toast.show(err.message || 'Registration failed. Try again.', 'error');
+                btn.innerHTML = '🚀 Create Account'; btn.disabled = false;
+            }
+        }
+
+        function socialAuth(provider) {
+            Toast.show(`${provider} login coming soon!`, 'info');
+        }
+
+        // Enter key support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                if (document.getElementById('login-form').classList.contains('active')) handleLogin();
+                else handleRegister();
+            }
+        });
+    </script>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>🍛 Sidhu Punjabi</h2>
+                    <p>Authentic Punjabi flavors crafted with love since 1992. Every dish tells a story of tradition,
+                        spice, and warmth.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon" title="Facebook">📘</a><a href="#" class="social-icon"
+                            title="Instagram">📸</a>
+                        <a href="#" class="social-icon" title="Twitter">🐦</a><a href="#" class="social-icon"
+                            title="WhatsApp">💬</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="../../index.html">Home</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="order.html">Order Online</a></li>
+                        <li><a href="reservation.html">Book Table</a></li>
+                        <li><a href="subscription.html">Tiffin Service</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="order.html">Delivery</a></li>
+                        <li><a href="order.html">Takeaway</a></li>
+                        <li><a href="reservation.html">Dine-In</a></li>
+                        <li><a href="subscription.html">Daily Tiffin</a></li>
+                        <li><a href="contact.html">Catering</a></li>
+                        <li><a href="reviews.html">Reviews</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Contact</h4>
+                    <div class="footer-contact-item"><span class="footer-contact-icon">📍</span>
+                        <p class="footer-contact-text">Sector 17, Chandigarh – 160017</p>
+                    </div>
+                    <div class="footer-contact-item"><span class="footer-contact-icon">📞</span>
+                        <p class="footer-contact-text">+91 98765 43210</p>
+                    </div>
+                    <div class="footer-contact-item"><span class="footer-contact-icon">✉️</span>
+                        <p class="footer-contact-text">hello@sidhupunjabi.com</p>
+                    </div>
+                    <div class="footer-contact-item"><span class="footer-contact-icon">🕐</span>
+                        <p class="footer-contact-text">Daily 11 AM – 11 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container"
+                style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;width:100%">
+                <p>© 2024 Sidhu Punjabi Restaurant. All rights reserved.</p>
+                <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Refunds</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

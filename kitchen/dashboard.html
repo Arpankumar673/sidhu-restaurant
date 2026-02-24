@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Display System — Sidhu Punjabi Restaurant</title>
+    <link rel="stylesheet" href="../src/styles/global.css">
+    <style>
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: var(--bg-card);
+            border-right: 1px solid var(--border-gold);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            text-decoration: none;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-bottom: 4px;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: var(--bg-glass);
+            color: var(--gold);
+        }
+
+        .main-content {
+            padding: 40px;
+            background: radial-gradient(circle at top right, rgba(155, 27, 48, 0.05), transparent);
+        }
+
+        .order-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .k-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .k-header {
+            padding: 16px;
+            background: var(--bg-glass);
+            border-bottom: 1px solid var(--border-gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .k-body {
+            padding: 16px;
+            flex: 1;
+        }
+
+        .k-footer {
+            padding: 16px;
+            border-top: 1px dotted var(--border-gold);
+            display: flex;
+            gap: 12px;
+        }
+
+        .k-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .k-item .qty {
+            font-weight: 700;
+            color: var(--gold);
+            margin-right: 10px;
+        }
+
+        .status-badge {
+            font-size: 0.7rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .timer {
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: var(--gold);
+        }
+
+        @media (max-width: 1024px) {
+            .admin-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <a href="../index.html" class="sidebar-logo">
+                <div style="font-size:1.8rem">👨‍🍳</div>
+                <div>
+                    <div style="font-family:var(--font-heading); font-weight:900; color:var(--gold); line-height:1">
+                        Kitchen</div>
+                    <div
+                        style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px">
+                        Display System</div>
+                </div>
+            </a>
+
+            <nav style="flex:1">
+                <div class="sidebar-link active">📋 Live Orders</div>
+                <div class="sidebar-link">✅ Completed</div>
+                <div class="sidebar-link">🍱 Tiffin Prep</div>
+                <div class="sidebar-link">📦 Inventory</div>
+            </nav>
+
+            <div class="sidebar-link" onclick="window.location.href='../index.html'"><span class="icon">🌐</span>View
+                Website</div>
+            <div class="sidebar-link" onclick="logout()" style="color:var(--crimson)"><span class="icon">🚪</span>Logout
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header style="display:flex; justify-content:space-between; align-items:center; margin-bottom:32px">
+                <div>
+                    <h1 style="font-family:var(--font-heading); font-size:1.8rem">Live Kitchen Queue</h1>
+                    <p style="color:var(--text-muted)">Real-time order management for the culinary team.</p>
+                </div>
+                <div style="text-align:right">
+                    <div id="kitchen-time" style="font-size:1.4rem; color:var(--gold); font-family:monospace">00:00:00
+                    </div>
+                    <div style="font-size:0.75rem; color:var(--text-muted)">Station 1 · Main Kitchen</div>
+                </div>
+            </header>
+
+            <div class="order-grid" id="kitchen-grid">
+                <!-- Orders will be rendered here -->
+            </div>
+        </main>
+    </div>
+
+    <script src="../src/js/app.js"></script>
+    <script>
+        // Auth check
+        const u = Auth.getUser();
+        if (!u || (u.role !== 'kitchen' && u.role !== 'admin')) {
+            Toast.show('Access denied. Kitchen role required.', 'error');
+            setTimeout(() => window.location.href = '../src/pages/login.html?redirect=kitchen/dashboard.html', 1000);
+        }
+
+        const MOCK_ORDERS = [
+            { id: '101', number: 'SPR-8821', type: 'Delivery', items: [{ name: 'Dal Makhani', qty: 2 }, { name: 'Butter Naan', qty: 4 }, { name: 'Paneer Tikka', qty: 1 }], time: 12, status: 'Preparing' },
+            { id: '102', number: 'SPR-8822', type: 'Dine-In', table: '04', items: [{ name: 'Butter Chicken', qty: 1 }, { name: 'Garlic Naan', qty: 2 }], time: 8, status: 'Preparing' },
+            { id: '103', number: 'SPR-8823', type: 'Dine-In', table: '12', items: [{ name: 'Veg Biryani', qty: 1 }, { name: 'Mix Veg Rayta', qty: 1 }], time: 2, status: 'New' }
+        ];
+
+        function renderOrders() {
+            const grid = document.getElementById('kitchen-grid');
+            grid.innerHTML = MOCK_ORDERS.map(o => `
+                <div class="k-card fade-in visible">
+                    <div class="k-header">
+                        <div>
+                            <span style="font-weight:700; color:var(--gold)">#${o.number}</span>
+                            <span class="status-badge" style="background:${o.type === 'Dine-In' ? 'rgba(34,197,94,0.1)' : 'rgba(59,130,246,0.1)'}; color:${o.type === 'Dine-In' ? '#22c55e' : '#3b82f6'}; margin-left:8px">${o.type} ${o.table ? '(T-' + o.table + ')' : ''}</span>
+                        </div>
+                        <div class="timer">${o.time}m</div>
+                    </div>
+                    <div class="k-body">
+                        ${o.items.map(i => `
+                            <div class="k-item">
+                                <span><span class="qty">${i.qty}x</span> ${i.name}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="k-footer">
+                        <button class="btn btn-primary btn-sm" style="flex:1" onclick="updateStatus('${o.id}', 'Ready')">✅ Mark Ready</button>
+                        <button class="btn btn-outline btn-sm" onclick="printKot('${o.id}')">🖨️ KOT</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateStatus(id, status) {
+            Toast.show(`Order ${id} marked as ${status}`, 'success');
+            // Logic to remove from view
+        }
+
+        function printKot(id) {
+            Toast.show('Generating KOT...', 'info');
+        }
+
+        // Live clock
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('kitchen-time').textContent = now.toTimeString().split(' ')[0];
+        }, 1000);
+
+        renderOrders();
+    </script>
+</body>
+
+</html>

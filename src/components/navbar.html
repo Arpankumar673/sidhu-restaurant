@@ -1,0 +1,49 @@
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">🍛</div>
+    <div class="nav-logo-text">
+      <div class="nav-logo-title">Sidhu Punjabi</div>
+      <div class="nav-logo-sub">Restaurant</div>
+    </div>
+  </a>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="order.html">Order Online</a></li>
+    <li><a href="reservation.html">Reservations</a></li>
+    <li><a href="subscription.html">Tiffin Service</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="reviews.html">Reviews</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="nav-cart-btn open-cart-btn" aria-label="Cart" title="View Cart">
+      🛒
+      <span class="cart-badge" id="cart-count" style="display:none">0</span>
+    </button>
+    <a href="login.html" class="btn btn-outline btn-sm" id="nav-login-btn">Login</a>
+    <div class="nav-user-menu" id="nav-user-area" style="display:none">
+      <button class="nav-user-btn" id="nav-user-initial">U</button>
+      <div class="user-dropdown" id="user-dropdown">
+        <div style="padding:10px 14px 6px; font-size:0.8rem; color:var(--text-muted);">Signed in as</div>
+        <div style="padding:0 14px 10px; font-size:0.9rem; color:var(--gold); font-weight:600;" id="nav-user-name"></div>
+        <div class="divider"></div>
+        <a href="profile.html">👤 My Profile</a>
+        <a href="my-orders.html">📦 My Orders</a>
+        <a href="subscription.html">🍱 My Tiffin</a>
+        <div class="divider" id="admin-divider" style="display:none"></div>
+        <a href="admin/dashboard.html" id="admin-link" style="display:none">🛡️ Admin Panel</a>
+        <a href="kitchen/dashboard.html" id="kitchen-link" style="display:none">👨‍🍳 Kitchen</a>
+        <a href="delivery/dashboard.html" id="delivery-link" style="display:none">🚴 Delivery</a>
+        <div class="divider"></div>
+        <a href="#" onclick="logout(); return false;" style="color:var(--crimson)">🚪 Logout</a>
+      </div>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
