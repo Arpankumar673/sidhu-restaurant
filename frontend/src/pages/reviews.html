@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews — Sidhu Punjabi Restaurant</title>
+    <meta name="description"
+        content="Read what our customers say about Sidhu Punjabi Restaurant. Authentic reviews with 4.9 star average rating.">
+    <link rel="stylesheet" href="../styles/global.css">
+    <style>
+        .reviews-hero {
+            padding: 160px 0 80px;
+            background: linear-gradient(135deg, rgba(13, 7, 4, 0.97), rgba(212, 175, 55, 0.08) 60%, rgba(13, 7, 4, 0.97));
+        }
+
+        .rating-overview {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 40px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .big-rating {
+            text-align: center;
+            padding: 24px;
+        }
+
+        .big-rating .score {
+            font-family: var(--font-heading);
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .big-rating .stars {
+            font-size: 1.5rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+
+        .big-rating .count {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .rating-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .rating-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .rating-bar-label {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            width: 30px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .rating-bar-track {
+            flex: 1;
+            height: 8px;
+            background: var(--bg-glass);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .rating-bar-fill {
+            height: 100%;
+            background: var(--gradient-gold);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .rating-bar-count {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            width: 30px;
+            flex-shrink: 0;
+        }
+
+        .rating-dimensions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .dim-card {
+            padding: 14px;
+            background: var(--bg-glass);
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border-gold);
+        }
+
+        .dim-score {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .dim-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .sort-select {
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .review-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .review-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .reviewer-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .reviewer-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .review-stars {
+            color: var(--gold);
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .review-rating-badge {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-gold);
+            border-radius: 8px;
+            padding: 8px 12px;
+            text-align: center;
+        }
+
+        .review-rating-badge .score {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .review-text {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+
+        .review-images {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+            overflow-x: auto;
+        }
+
+        .review-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .review-img:hover {
+            transform: scale(1.05);
+        }
+
+        .review-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .helpful-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-gold);
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .helpful-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .restaurant-reply {
+            margin-top: 16px;
+            padding: 14px;
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 10px;
+        }
+
+        .reply-header {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .reply-text {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .write-review-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .star-input {
+            display: flex;
+            gap: 4px;
+            font-size: 2rem;
+            cursor: pointer;
+            margin-bottom: 16px;
+        }
+
+        .star-input span {
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .star-input span.active,
+        .star-input span:hover,
+        .star-input span.hover {
+            color: var(--gold);
+        }
+
+        .verified-badge {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.72rem;
+            color: #22c55e;
+        }
+
+        @media(max-width:768px) {
+            .rating-overview {
+                grid-template-columns: 1fr;
+            }
+
+            .rating-dimensions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loader-overlay" id="page-loader">
+        <div class="loader">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">Loading Reviews...</div>
+        </div>
+    </div>
+    <nav class="navbar" id="navbar">
+        <a href="../../index.html" class="nav-logo">
+            <div class="nav-logo-icon">🍛</div>
+            <div class="nav-logo-text">
+                <div class="nav-logo-title">Sidhu Punjabi</div>
+                <div class="nav-logo-sub">Restaurant</div>
+            </div>
+        </a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="order.html">Order</a></li>
+            <li><a href="reservation.html">Reservations</a></li>
+            <li><a href="subscription.html">Tiffin</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="reviews.html" class="active">Reviews</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="login.html" class="btn btn-outline btn-sm" id="nav-login-btn">Login</a>
+            <div class="nav-user-menu" id="nav-user-area" style="display:none"><button class="nav-user-btn"
+                    id="nav-user-initial">U</button>
+                <div class="user-dropdown">
+                    <div style="padding:10px 14px 4px;font-size:0.8rem;color:var(--text-muted)">Signed in as</div>
+                    <div style="padding:0 14px 12px;font-size:0.9rem;color:var(--gold);font-weight:600"
+                        id="nav-user-name"></div>
+                    <div class="divider"></div>
+                    <a href="my-orders.html">📦 My Orders</a>
+                    <a href="subscription.html">🍱 My Tiffin</a>
+                    <a href="../../admin/dashboard.html" id="admin-link" style="display:none">🛡️ Admin Panel</a>
+                    <a href="../../kitchen/dashboard.html" id="kitchen-link" style="display:none">👨‍🍳 Kitchen</a>
+                    <a href="../../delivery/dashboard.html" id="delivery-link" style="display:none">🚴 Delivery</a>
+                    <div class="divider"></div>
+                    <a href="#" onclick="logout();return false;" style="color:var(--crimson)">🚪 Logout</a>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <div class="reviews-hero">
+        <div class="container">
+            <div class="section-badge" style="margin-bottom:16px">⭐ Reviews</div>
+            <h1 style="font-family:var(--font-heading);font-size:clamp(2.5rem,5vw,3.8rem);font-weight:900"
+                class="fade-in">What Our <span style="color:var(--gold)">Guests Say</span></h1>
+            <p style="color:var(--text-secondary);max-width:500px;margin-top:14px" class="fade-in delay-1">Real reviews
+                from real customers. 2,500+ reviews with an average 4.9-star rating.</p>
+        </div>
+    </div>
+
+    <section class="section-sm">
+        <div class="container">
+            <!-- Overview -->
+            <div class="rating-overview fade-in">
+                <div class="big-rating">
+                    <div class="score">4.9</div>
+                    <div class="stars">★★★★★</div>
+                    <div class="count">2,534 reviews</div>
+                    <div style="margin-top:20px;display:flex;flex-direction:column;gap:8px">
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+                            <span
+                                style="padding:4px 10px;background:var(--bg-glass);border-radius:50px;font-size:0.72rem;color:var(--text-secondary)">📍
+                                Dine-In: 4.9</span>
+                            <span
+                                style="padding:4px 10px;background:var(--bg-glass);border-radius:50px;font-size:0.72rem;color:var(--text-secondary)">🚚
+                                Delivery: 4.8</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="rating-bars">
+                        <div class="rating-bar-row"><span class="rating-bar-label">5★</span>
+                            <div class="rating-bar-track">
+                                <div class="rating-bar-fill" data-width="85" style="width:0%"></div>
+                            </div><span class="rating-bar-count">2155</span>
+                        </div>
+                        <div class="rating-bar-row"><span class="rating-bar-label">4★</span>
+                            <div class="rating-bar-track">
+                                <div class="rating-bar-fill" data-width="10" style="width:0%;background:var(--saffron)">
+                                </div>
+                            </div><span class="rating-bar-count">253</span>
+                        </div>
+                        <div class="rating-bar-row"><span class="rating-bar-label">3★</span>
+                            <div class="rating-bar-track">
+                                <div class="rating-bar-fill" data-width="3" style="width:0%;background:#f59e0b"></div>
+                            </div><span class="rating-bar-count">76</span>
+                        </div>
+                        <div class="rating-bar-row"><span class="rating-bar-label">2★</span>
+                            <div class="rating-bar-track">
+                                <div class="rating-bar-fill" data-width="1.5"
+                                    style="width:0%;background:var(--crimson)"></div>
+                            </div><span class="rating-bar-count">38</span>
+                        </div>
+                        <div class="rating-bar-row"><span class="rating-bar-label">1★</span>
+                            <div class="rating-bar-track">
+                                <div class="rating-bar-fill" data-width="0.5"
+                                    style="width:0%;background:var(--crimson)"></div>
+                            </div><span class="rating-bar-count">12</span>
+                        </div>
+                    </div>
+                    <div class="rating-dimensions">
+                        <div class="dim-card">
+                            <div class="dim-score">4.9</div>
+                            <div class="dim-label">Food</div>
+                        </div>
+                        <div class="dim-card">
+                            <div class="dim-score">4.8</div>
+                            <div class="dim-label">Service</div>
+                        </div>
+                        <div class="dim-card">
+                            <div class="dim-score">4.7</div>
+                            <div class="dim-label">Ambience</div>
+                        </div>
+                        <div class="dim-card">
+                            <div class="dim-score">4.8</div>
+                            <div class="dim-label">Value</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Write Review -->
+            <div class="write-review-card fade-in" id="write-review-section">
+                <h2 style="font-family:var(--font-heading);font-size:1.4rem;margin-bottom:6px">Share Your Experience
+                </h2>
+                <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:24px">Help others discover the best of
+                    Punjabi cuisine!</p>
+                <div
+                    style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+                    <div style="text-align:center">
+                        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">Overall</div>
+                        <div class="star-input" id="star-overall" data-rating="0">★★★★★</div>
+                    </div>
+                    <div style="text-align:center">
+                        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">Food</div>
+                        <div class="star-input" id="star-food" data-rating="0">★★★★★</div>
+                    </div>
+                    <div style="text-align:center">
+                        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">Service</div>
+                        <div class="star-input" id="star-service" data-rating="0">★★★★★</div>
+                    </div>
+                    <div style="text-align:center">
+                        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">Value</div>
+                        <div class="star-input" id="star-value" data-rating="0">★★★★★</div>
+                    </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                    <div class="form-group"><label class="form-label">Your Name</label><input type="text" id="rv-name"
+                            class="form-control" placeholder="Display name" value=""></div>
+                    <div class="form-group"><label class="form-label">Visit Type</label><select id="rv-type"
+                            class="form-control">
+                            <option value="dine-in">🍽️ Dine-In</option>
+                            <option value="delivery">🚚 Delivery</option>
+                            <option value="takeaway">🥡 Takeaway</option>
+                        </select></div>
+                </div>
+                <div class="form-group"><label class="form-label">Your Review</label><textarea id="rv-text"
+                        class="form-control" rows="4"
+                        placeholder="Share what you loved (or didn't love). Min 50 characters."></textarea></div>
+                <button class="btn btn-primary" onclick="submitReview()" id="submit-review-btn">⭐ Post Review</button>
+                <p style="font-size:0.75rem;color:var(--text-muted);margin-top:10px">Reviews are verified. You must have
+                    ordered from us to post a review.</p>
+            </div>
+
+            <!-- Filter -->
+            <div class="filter-bar">
+                <div class="filter-chip active" onclick="filterReviews('all',this)">All Reviews</div>
+                <div class="filter-chip" onclick="filterReviews(5,this)">★★★★★ 5 Star</div>
+                <div class="filter-chip" onclick="filterReviews(4,this)">★★★★ 4 Star</div>
+                <div class="filter-chip" onclick="filterReviews('dine-in',this)">🍽️ Dine-In</div>
+                <div class="filter-chip" onclick="filterReviews('delivery',this)">🚚 Delivery</div>
+                <div class="filter-chip" onclick="filterReviews('photos',this)">📸 With Photos</div>
+                <select class="sort-select" onchange="sortReviews(this.value)">
+                    <option value="recent">Sort: Most Recent</option>
+                    <option value="helpful">Sort: Most Helpful</option>
+                    <option value="highest">Sort: Highest Rated</option>
+                    <option value="lowest">Sort: Lowest Rated</option>
+                </select>
+            </div>
+
+            <div id="reviews-list">
+                <!-- Loaded by JS -->
+            </div>
+            <div style="text-align:center;margin-top:30px">
+                <button class="btn btn-outline" id="load-more-btn" onclick="loadMore()">Load More Reviews</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>🍛 Sidhu Punjabi</h2>
+                    <p>Authentic Punjabi flavors crafted with love since 1992. Every dish tells a story of tradition,
+                        spice, and warmth.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon" title="Facebook">📘</a><a href="#" class="social-icon"
+                            title="Instagram">📸</a>
+                        <a href="#" class="social-icon" title="Twitter">🐦</a><a href="#" class="social-icon"
+                            title="WhatsApp">💬</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="../../index.html">Home</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="order.html">Order Online</a></li>
+                        <li><a href="reservation.html">Book Table</a></li>
+                        <li><a href="subscription.html">Tiffin Service</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="order.html">Delivery</a></li>
+                        <li><a href="order.html">Takeaway</a></li>
+                        <li><a href="reservation.html">Dine-In</a></li>
+                        <li><a href="subscription.html">Daily Tiffin</a></li>
+                        <li><a href="contact.html">Catering</a></li>
+                        <li><a href="reviews.html">Reviews</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Contact</h4>
+                    <div class="footer-contact-item"><span class="footer-contact-icon">📍</span>
+                        <p class="footer-contact-text">Sector 17, Chandigarh – 160017</p>
+                    </div>
+                    <div class="footer-contact-item"><span class="footer-contact-icon">📞</span>
+                        <p class="footer-contact-text">+91 98765 43210</p>
+                    </div>
+                    <div class="footer-contact-item"><span class="footer-contact-icon">✉️</span>
+                        <p class="footer-contact-text">hello@sidhupunjabi.com</p>
+                    </div>
+                    <div class="footer-contact-item"><span class="footer-contact-icon">🕐</span>
+                        <p class="footer-contact-text">Daily 11 AM – 11 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container"
+                style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;width:100%">
+                <p>© 2024 Sidhu Punjabi Restaurant. All rights reserved.</p>
+                <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Refunds</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+    <script>
+        const SAMPLE_REVIEWS = [
+            { id: 1, name: 'Priya Sharma', avatar: 'https://i.pravatar.cc/100?img=1', rating: 5, food: 5, service: 5, value: 5, type: 'dine-in', date: '2024-12-10', text: 'Absolutely incredible! The Dal Makhani here is unlike anything I\'ve tasted. Rich, buttery, perfectly spiced. Been coming here for 5 years and the quality never drops. The rooftop seating is magical at night.', images: ['https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=200'], helpful: 124, verified: true, reply: 'Thank you so much, Priya ji! Your loyalty means the world to us. See you at the rooftop soon! 🙏' },
+            { id: 2, name: 'Rohit Malhotra', avatar: 'https://i.pravatar.cc/100?img=3', rating: 5, food: 5, service: 4, value: 5, type: 'delivery', date: '2024-12-08', text: 'Tiffin service subscriber for 3 months now. Consistent quality every single day! The menu variety keeps things fresh. The delivery boy is always on time, food arrives hot. Worth every rupee!', helpful: 89, verified: true },
+            { id: 3, name: 'Anita & Vikram', avatar: 'https://i.pravatar.cc/100?img=5', rating: 5, food: 5, service: 5, value: 4, type: 'dine-in', date: '2024-12-05', text: 'Celebrated our 10th anniversary here. The private dining setup was gorgeous. Paneer Tikka, Butter Chicken, Gulab Jamun for dessert — every dish was a 10/10. Staff treated us like royalty.', images: ['https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=200', 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=200'], helpful: 76, verified: true, reply: 'Happy Anniversary Anita & Vikram! We were so honoured to be part of your celebration ❤️' },
+            { id: 4, name: 'Gurpreet Singh', avatar: 'https://i.pravatar.cc/100?img=8', rating: 5, food: 5, service: 5, value: 5, type: 'dine-in', date: '2024-12-01', text: 'The Amritsari Kulcha with chole is LEGENDARY. I drive 30km from Patiala just to eat here. Worth every kilometer. The chai and lassi are also top notch. Best Punjabi food in the entire region, hands down!', helpful: 58, verified: true },
+            { id: 5, name: 'Neha Bhatia', avatar: 'https://i.pravatar.cc/100?img=12', rating: 4, food: 5, service: 4, value: 4, type: 'delivery', date: '2024-11-28', text: 'Delivery was super fast (under 25 minutes!). Packaging was intact and food was still piping hot. Butter Chicken was rich and full of flavor. Slightly disappointed that they substituted a side dish without informing. Otherwise excellent!', helpful: 42, verified: true, reply: 'Hi Neha! So sorry about the substitution. We should have informed you. We\'ll ensure this doesn\'t happen again. Thank you for the feedback! 🙏' },
+            { id: 6, name: 'Manpreet Dhaliwal', avatar: 'https://i.pravatar.cc/100?img=15', rating: 5, food: 5, service: 5, value: 5, type: 'dine-in', date: '2024-11-25', text: 'Had the Sarson Ka Saag and Makki Ki Roti. It transported me straight to my village in Punjab! The chef clearly knows his craft. Indoor seating is cozy and well-lit. Great music. Staff is super helpful.', helpful: 91, verified: true },
+            { id: 7, name: 'Kabir Mehta', avatar: 'https://i.pravatar.cc/100?img=18', rating: 3, food: 4, service: 2, value: 3, type: 'dine-in', date: '2024-11-20', text: 'Food was great but service was slow on a busy Saturday evening. Waited 40 minutes for our main course. The waiter was apologetic. Hopefully a one-off experience. The tandoori chicken was fantastic though!', helpful: 23, verified: true, reply: 'Hi Kabir! We sincerely apologize for the wait. Saturdays can get overwhelming. We\'re adding more staff for peak hours. Please visit again and mention this — your next meal is on us! 🙏' },
+        ];
+        let displayedReviews = [...SAMPLE_REVIEWS];
+        let currentFilter = 'all';
+
+        function renderReviews(reviews) {
+            document.getElementById('reviews-list').innerHTML = reviews.map(r => `
+        <div class="review-card fade-in">
+          <div class="review-header">
+            <div class="reviewer-info">
+              <img src="${r.avatar}" alt="${r.name}" class="reviewer-avatar" onerror="this.src='https://i.pravatar.cc/100'">
+              <div>
+                <div class="reviewer-name" style="display:flex;align-items:center;gap:6px">${r.name} ${r.verified ? '<span class="verified-badge">✅ Verified</span>' : ''}</div>
+                <div class="reviewer-meta">${r.type === 'dine-in' ? '🍽️ Dine-In' : r.type === 'delivery' ? '🚚 Delivery' : '🥡 Takeaway'} · ${Format.date(r.date)}</div>
+              </div>
+            </div>
+            <div class="review-rating-badge">
+              <div class="score">${r.rating}.0</div>
+              <div style="color:var(--gold);font-size:0.65rem">${'★'.repeat(r.rating)}</div>
+            </div>
+          </div>
+          ${r.images?.length ? `<div class="review-images">${r.images.map(img => `<img src="${img}" class="review-img" loading="lazy" onerror="this.remove()">`).join('')}</div>` : ''}
+          <p class="review-text">"${r.text}"</p>
+          <div style="display:flex;gap:12px;margin-bottom:12px;font-size:0.78rem;color:var(--text-muted)">
+            <span>🍽️ Food: <strong style="color:var(--gold)">${r.food}.0</strong></span>
+            <span>👨‍💼 Service: <strong style="color:var(--gold)">${r.service}.0</strong></span>
+            <span>💰 Value: <strong style="color:var(--gold)">${r.value}.0</strong></span>
+          </div>
+          <div class="review-footer">
+            <button class="helpful-btn" onclick="markHelpful(${r.id},this)">👍 Helpful (${r.helpful})</button>
+            <div style="font-size:0.75rem;color:var(--text-muted)">${Format.timeAgo(r.date)}</div>
+          </div>
+          ${r.reply ? `<div class="restaurant-reply"><div class="reply-header">🏪 Restaurant Reply:</div><div class="reply-text">${r.reply}</div></div>` : ''}
+        </div>`).join('');
+            initScrollAnimations();
+        }
+
+        function filterReviews(filter, el) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            el?.classList.add('active');
+            let filtered = [...SAMPLE_REVIEWS];
+            if (typeof filter === 'number') filtered = filtered.filter(r => r.rating === filter);
+            else if (filter === 'dine-in') filtered = filtered.filter(r => r.type === 'dine-in');
+            else if (filter === 'delivery') filtered = filtered.filter(r => r.type === 'delivery');
+            else if (filter === 'photos') filtered = filtered.filter(r => r.images?.length);
+            displayedReviews = filtered;
+            renderReviews(filtered);
+        }
+
+        function sortReviews(sort) {
+            if (sort === 'highest') displayedReviews.sort((a, b) => b.rating - a.rating);
+            else if (sort === 'lowest') displayedReviews.sort((a, b) => a.rating - b.rating);
+            else if (sort === 'helpful') displayedReviews.sort((a, b) => b.helpful - a.helpful);
+            else displayedReviews.sort((a, b) => new Date(b.date) - new Date(a.date));
+            renderReviews(displayedReviews);
+        }
+
+        function markHelpful(id, btn) {
+            const r = displayedReviews.find(r => r.id === id);
+            if (r) { r.helpful++; btn.textContent = `👍 Helpful (${r.helpful})`; btn.style.color = 'var(--gold)'; }
+        }
+
+        function loadMore() {
+            Toast.show('All reviews loaded', 'info');
+        }
+
+        // Star inputs
+        document.querySelectorAll('.star-input').forEach(starEl => {
+            starEl.innerHTML = ['★', '★', '★', '★', '★'].map((s, i) => `<span data-v="${i + 1}" style="color:var(--text-muted);font-size:1.6rem;cursor:pointer;transition:color 0.15s">${s}</span>`).join('');
+            const spans = starEl.querySelectorAll('span');
+            spans.forEach((sp, i) => {
+                sp.addEventListener('click', () => {
+                    starEl.dataset.rating = i + 1;
+                    spans.forEach((s, j) => s.style.color = j <= i ? 'var(--gold)' : 'var(--text-muted)');
+                });
+                sp.addEventListener('mouseenter', () => spans.forEach((s, j) => s.style.color = j <= i ? 'var(--gold)' : 'var(--text-muted)'));
+            });
+            starEl.addEventListener('mouseleave', () => {
+                const r = parseInt(starEl.dataset.rating) || 0;
+                spans.forEach((s, j) => s.style.color = j < r ? 'var(--gold)' : 'var(--text-muted)');
+            });
+        });
+
+        // Prefill user
+        const user = Auth.getUser();
+        if (user) document.getElementById('rv-name').value = user.name || '';
+
+        async function submitReview() {
+            const overall = parseInt(document.getElementById('star-overall').dataset.rating);
+            const text = document.getElementById('rv-text').value.trim();
+            if (!overall) { Toast.show('Please select a star rating', 'error'); return; }
+            if (text.length < 30) { Toast.show('Please write at least 30 characters', 'error'); return; }
+            const btn = document.getElementById('submit-review-btn');
+            btn.textContent = '⏳ Posting...'; btn.disabled = true;
+            await new Promise(r => setTimeout(r, 1000));
+            const newReview = { id: Date.now(), name: document.getElementById('rv-name').value || 'Anonymous', avatar: `https://i.pravatar.cc/100?img=${Math.floor(Math.random() * 20) + 1}`, rating: overall, food: parseInt(document.getElementById('star-food').dataset.rating) || overall, service: parseInt(document.getElementById('star-service').dataset.rating) || overall, value: parseInt(document.getElementById('star-value').dataset.rating) || overall, type: document.getElementById('rv-type').value, date: new Date().toISOString().split('T')[0], text, helpful: 0, verified: false };
+            SAMPLE_REVIEWS.unshift(newReview);
+            renderReviews([...SAMPLE_REVIEWS]);
+            btn.textContent = '✅ Posted!';
+            Toast.show('Review posted successfully!', 'success');
+            document.getElementById('rv-text').value = '';
+        }
+
+        // Animate rating bars
+        setTimeout(() => {
+            document.querySelectorAll('.rating-bar-fill').forEach(bar => { bar.style.width = bar.dataset.width + '%'; });
+        }, 500);
+
+        renderReviews(displayedReviews);
+    </script>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>🍛 Sidhu Punjabi</h2>
+                    <p>Authentic Punjabi flavors crafted with love since 1992. Every dish tells a story of tradition,
+                        spice, and warmth.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon" title="Facebook">📘</a><a href="#" class="social-icon"
+                            title="Instagram">📸</a>
+                        <a href="#" class="social-icon" title="Twitter">🐦</a><a href="#" class="social-icon"
+                            title="WhatsApp">💬</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="../../index.html">Home</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="order.html">Order Online</a></li>
+                        <li><a href="reservation.html">Book Table</a></li>
+                        <li><a href="subscription.html">Tiffin Service</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="order.html">Delivery</a></li>
+                        <li><a href="order.html">Takeaway</a></li>
+                        <li><a href="reservation.html">Dine-In</a></li>
+                        <li><a href="subscription.html">Daily Tiffin</a></li>
+                        <li><a href="contact.html">Catering</a></li>
+                        <li><a href="reviews.html">Reviews</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Contact</h4>
+                    <div class="footer-contact-item"><span class="footer-contact-icon">📍</span>
+                        <p class="footer-contact-text">Sector 17, Chandigarh – 160017</p>
+                    </div>
+                    <div class="footer-contact-item"><span class="footer-contact-icon">📞</span>
+                        <p class="footer-contact-text">+91 98765 43210</p>
+                    </div>
+                    <div class="footer-contact-item"><span class="footer-contact-icon">✉️</span>
+                        <p class="footer-contact-text">hello@sidhupunjabi.com</p>
+                    </div>
+                    <div class="footer-contact-item"><span class="footer-contact-icon">🕐</span>
+                        <p class="footer-contact-text">Daily 11 AM – 11 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container"
+                style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;width:100%">
+                <p>© 2024 Sidhu Punjabi Restaurant. All rights reserved.</p>
+                <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Refunds</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

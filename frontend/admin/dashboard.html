@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Sidhu Punjabi Restaurant</title>
+    <link rel="stylesheet" href="../src/styles/global.css">
+    <style>
+        body {
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        .admin-sidebar {
+            width: 260px;
+            min-height: 100vh;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-gold);
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-logo {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .sidebar-logo h2 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--gold);
+        }
+
+        .sidebar-logo p {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .sidebar-user {
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .sidebar-user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #000;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-user-name {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .sidebar-user-role {
+            font-size: 0.72rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 12px 0;
+            overflow-y: auto;
+        }
+
+        .nav-section-title {
+            padding: 12px 20px 6px;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-link:hover {
+            background: var(--bg-glass);
+            color: var(--text-primary);
+            border-left-color: var(--gold);
+        }
+
+        .sidebar-link.active {
+            background: var(--bg-glass);
+            color: var(--gold);
+            border-left-color: var(--gold);
+            font-weight: 600;
+        }
+
+        .sidebar-link .icon {
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-link .badge {
+            margin-left: auto;
+            background: var(--crimson);
+            color: #fff;
+            border-radius: 50px;
+            padding: 2px 7px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .admin-main {
+            margin-left: 260px;
+            flex: 1;
+            min-height: 100vh;
+        }
+
+        .admin-topbar {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 16px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .admin-topbar h1 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            color: var(--text-primary);
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stat-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 28px;
+        }
+
+        .stat-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: var(--transition-bounce);
+        }
+
+        .stat-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .stat-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+        }
+
+        .stat-trend {
+            font-size: 0.72rem;
+            padding: 3px 8px;
+            border-radius: 50px;
+        }
+
+        .stat-trend.up {
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+        }
+
+        .stat-trend.down {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+        }
+
+        .stat-value {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .admin-content {
+            padding: 0 28px 28px;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 24px;
+        }
+
+        .admin-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .admin-card-header {
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--border-gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-card-title {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .orders-table th {
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-gold);
+            background: var(--bg-secondary);
+        }
+
+        .orders-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .orders-table tr:hover td {
+            background: var(--bg-glass);
+        }
+
+        .status-pill {
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.15);
+            color: #f59e0b;
+        }
+
+        .status-confirmed {
+            background: rgba(59, 130, 246, 0.15);
+            color: #3b82f6;
+        }
+
+        .status-preparing {
+            background: rgba(168, 85, 247, 0.15);
+            color: #a855f7;
+        }
+
+        .status-delivered {
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+        }
+
+        .status-cancelled {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+        }
+
+        .chart-container {
+            height: 240px;
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            padding: 20px;
+        }
+
+        .bar-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .bar {
+            width: 100%;
+            background: var(--gradient-gold);
+            border-radius: 4px 4px 0 0;
+            transition: height 0.5s ease;
+            position: relative;
+        }
+
+        .bar:hover::after {
+            content: attr(data-val);
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 0.72rem;
+            color: var(--gold);
+            white-space: nowrap;
+        }
+
+        .bar-label {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+        }
+
+        .popular-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .popular-item:last-child {
+            border-bottom: none;
+        }
+
+        .popular-item-img {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .popular-item-rank {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--gradient-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #000;
+            flex-shrink: 0;
+        }
+
+        .popular-item-orders {
+            margin-left: auto;
+            font-size: 0.8rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .notif-item {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            display: flex;
+            gap: 12px;
+        }
+
+        .notif-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        .notif-text {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .notif-time {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        @media(max-width:1200px) {
+            .stat-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:768px) {
+            .admin-sidebar {
+                transform: translateX(-100%);
+            }
+
+            .admin-sidebar.open {
+                transform: translateX(0);
+            }
+
+            .admin-main {
+                margin-left: 0;
+            }
+
+            .stat-cards {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="sidebar-logo">
+            <h2>🍛 Admin Panel</h2>
+            <p>Sidhu Punjabi Restaurant</p>
+        </div>
+        <div class="sidebar-user">
+            <div class="sidebar-user-avatar" id="sb-initial">A</div>
+            <div>
+                <div class="sidebar-user-name" id="sb-name">Admin</div>
+                <div class="sidebar-user-role">Administrator</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Overview</div>
+            <div class="sidebar-link active" onclick="showSection('dashboard')"><span class="icon">📊</span>Dashboard
+            </div>
+            <div class="nav-section-title">Orders</div>
+            <div class="sidebar-link" onclick="showSection('orders')"><span class="icon">📦</span>All Orders<span
+                    class="badge" id="pending-count">3</span></div>
+            <div class="sidebar-link" onclick="showSection('kitchen')"><span class="icon">👨‍🍳</span>Kitchen View</div>
+            <div class="nav-section-title">Menu</div>
+            <div class="sidebar-link" onclick="showSection('menu')"><span class="icon">🍽️</span>Menu Items</div>
+            <div class="sidebar-link" onclick="showSection('add-item')"><span class="icon">➕</span>Add Item</div>
+            <div class="nav-section-title">Customers</div>
+            <div class="sidebar-link" onclick="showSection('reservations')"><span class="icon">📅</span>Reservations
+            </div>
+            <div class="sidebar-link" onclick="showSection('subscriptions')"><span class="icon">🍱</span>Tiffin Subs
+            </div>
+            <div class="sidebar-link" onclick="showSection('customers')"><span class="icon">👥</span>Customers</div>
+            <div class="sidebar-link" onclick="showSection('reviews')"><span class="icon">⭐</span>Reviews</div>
+            <div class="nav-section-title">Content</div>
+            <div class="sidebar-link" onclick="showSection('gallery')"><span class="icon">📸</span>Gallery</div>
+            <div class="nav-section-title">System</div>
+            <div class="sidebar-link" onclick="showSection('settings')"><span class="icon">⚙️</span>Settings</div>
+            <div class="sidebar-link" onclick="window.location.href='../index.html'"><span class="icon">🌐</span>View
+                Website</div>
+            <div class="sidebar-link" style="color:var(--crimson)" onclick="logout()"><span class="icon">🚪</span>Logout
+            </div>
+        </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+        <!-- Topbar -->
+        <div class="admin-topbar">
+            <div style="display:flex;align-items:center;gap:12px">
+                <button
+                    style="display:none;background:none;border:none;cursor:pointer;font-size:1.3rem;color:var(--text-primary)"
+                    id="menu-toggle"
+                    onclick="document.getElementById('admin-sidebar').classList.toggle('open')">☰</button>
+                <h1 id="page-title">Dashboard</h1>
+            </div>
+            <div class="topbar-actions">
+                <button class="btn btn-ghost btn-sm" onclick="refreshData()">🔄 Refresh</button>
+                <div style="position:relative">
+                    <button class="btn btn-ghost btn-sm" onclick="toggleNotifications()">🔔<span
+                            style="position:absolute;top:-4px;right:-4px;background:var(--crimson);color:#fff;border-radius:50%;width:16px;height:16px;font-size:0.65rem;display:flex;align-items:center;justify-content:center">3</span></button>
+                </div>
+                <div style="font-size:0.82rem;color:var(--text-muted)" id="live-time"></div>
+            </div>
+        </div>
+
+        <!-- DASHBOARD SECTION -->
+        <div id="section-dashboard">
+            <!-- Stat Cards -->
+            <div class="stat-cards">
+                <div class="stat-card fade-in">
+                    <div class="stat-card-top"><span class="stat-icon">📦</span><span class="stat-trend up">▲ 12%</span>
+                    </div>
+                    <div class="stat-value" id="stat-today-orders">—</div>
+                    <div class="stat-label">Orders Today</div>
+                </div>
+                <div class="stat-card fade-in delay-1">
+                    <div class="stat-card-top"><span class="stat-icon">💰</span><span class="stat-trend up">▲ 8%</span>
+                    </div>
+                    <div class="stat-value" id="stat-today-revenue">—</div>
+                    <div class="stat-label">Revenue Today</div>
+                </div>
+                <div class="stat-card fade-in delay-2">
+                    <div class="stat-card-top"><span class="stat-icon">👥</span><span class="stat-trend up">▲ 5%</span>
+                    </div>
+                    <div class="stat-value" id="stat-customers">—</div>
+                    <div class="stat-label">Total Customers</div>
+                </div>
+                <div class="stat-card fade-in delay-3">
+                    <div class="stat-card-top"><span class="stat-icon">⭐</span><span class="stat-trend up">▲ 0.1</span>
+                    </div>
+                    <div class="stat-value">4.9</div>
+                    <div class="stat-label">Avg. Rating</div>
+                </div>
+            </div>
+
+            <!-- Additional Stats -->
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:0 28px 20px">
+                <div style="padding:16px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:10px;text-align:center"
+                    class="fade-in">
+                    <div style="font-size:1.5rem;font-weight:700;color:#22c55e" id="stat-delivered">—</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted)">Delivered</div>
+                </div>
+                <div style="padding:16px;background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.2);border-radius:10px;text-align:center"
+                    class="fade-in delay-1">
+                    <div style="font-size:1.5rem;font-weight:700;color:#a855f7" id="stat-preparing">—</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted)">Preparing</div>
+                </div>
+                <div style="padding:16px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:10px;text-align:center"
+                    class="fade-in delay-2">
+                    <div style="font-size:1.5rem;font-weight:700;color:#f59e0b" id="stat-pending">—</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted)">Pending</div>
+                </div>
+                <div style="padding:16px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:10px;text-align:center"
+                    class="fade-in delay-3">
+                    <div style="font-size:1.5rem;font-weight:700;color:#ef4444" id="stat-cancelled">—</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted)">Cancelled</div>
+                </div>
+            </div>
+
+            <div class="admin-content">
+                <div class="admin-grid">
+                    <!-- Revenue Chart -->
+                    <div>
+                        <div class="admin-card" style="margin-bottom:24px">
+                            <div class="admin-card-header">
+                                <div class="admin-card-title">📈 Revenue Last 7 Days</div>
+                                <select
+                                    style="background:var(--bg-card);border:1px solid var(--border-gold);border-radius:6px;padding:4px 8px;color:var(--text-secondary);font-size:0.78rem">
+                                    <option>Last 7 Days</option>
+                                    <option>Last 30 Days</option>
+                                    <option>This Month</option>
+                                </select>
+                            </div>
+                            <div class="chart-container" id="revenue-chart"></div>
+                        </div>
+                        <!-- Recent Orders -->
+                        <div class="admin-card">
+                            <div class="admin-card-header">
+                                <div class="admin-card-title">🛒 Recent Orders</div>
+                                <button class="btn btn-outline btn-sm" onclick="showSection('orders')">View All</button>
+                            </div>
+                            <div style="overflow-x:auto">
+                                <table class="orders-table" id="recent-orders-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Order #</th>
+                                            <th>Customer</th>
+                                            <th>Items</th>
+                                            <th>Amount</th>
+                                            <th>Type</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recent-orders-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Side panels -->
+                    <div>
+                        <!-- Notifications -->
+                        <div class="admin-card" style="margin-bottom:24px">
+                            <div class="admin-card-header">
+                                <div class="admin-card-title">🔔 Recent Activity</div>
+                            </div>
+                            <div id="activity-feed">
+                                <div class="notif-item">
+                                    <div class="notif-dot"></div>
+                                    <div>
+                                        <div class="notif-text">New order #SPR-1247 received (₹520)</div>
+                                        <div class="notif-time">2 min ago</div>
+                                    </div>
+                                </div>
+                                <div class="notif-item">
+                                    <div class="notif-dot" style="background:#22c55e"></div>
+                                    <div>
+                                        <div class="notif-text">Order #SPR-1245 delivered successfully</div>
+                                        <div class="notif-time">15 min ago</div>
+                                    </div>
+                                </div>
+                                <div class="notif-item">
+                                    <div class="notif-dot" style="background:#a855f7"></div>
+                                    <div>
+                                        <div class="notif-text">Table reservation for 6 guests · 8 PM</div>
+                                        <div class="notif-time">30 min ago</div>
+                                    </div>
+                                </div>
+                                <div class="notif-item">
+                                    <div class="notif-dot" style="background:#f59e0b"></div>
+                                    <div>
+                                        <div class="notif-text">New 5★ review from Priya Sharma</div>
+                                        <div class="notif-time">1 hr ago</div>
+                                    </div>
+                                </div>
+                                <div class="notif-item">
+                                    <div class="notif-dot" style="background:#3b82f6"></div>
+                                    <div>
+                                        <div class="notif-text">New tiffin subscription · Monthly plan</div>
+                                        <div class="notif-time">2 hr ago</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Popular Items -->
+                        <div class="admin-card">
+                            <div class="admin-card-header">
+                                <div class="admin-card-title">🏆 Top Dishes Today</div>
+                            </div>
+                            <div id="popular-items">
+                                <div class="popular-item"><span class="popular-item-rank">1</span><img
+                                        src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=80"
+                                        class="popular-item-img" alt="Dal Makhani">
+                                    <div>
+                                        <div style="font-weight:600;font-size:0.85rem">Dal Makhani</div>
+                                        <div style="font-size:0.72rem;color:var(--text-muted)">₹220 · Dal & Curries
+                                        </div>
+                                    </div><span class="popular-item-orders">48 orders</span>
+                                </div>
+                                <div class="popular-item"><span class="popular-item-rank">2</span><img
+                                        src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=80"
+                                        class="popular-item-img" alt="Butter Chicken">
+                                    <div>
+                                        <div style="font-weight:600;font-size:0.85rem">Butter Chicken</div>
+                                        <div style="font-size:0.72rem;color:var(--text-muted)">₹320 · Non-Veg</div>
+                                    </div><span class="popular-item-orders">39 orders</span>
+                                </div>
+                                <div class="popular-item"><span class="popular-item-rank">3</span><img
+                                        src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=80"
+                                        class="popular-item-img" alt="Punjabi Thali">
+                                    <div>
+                                        <div style="font-weight:600;font-size:0.85rem">Punjabi Thali</div>
+                                        <div style="font-size:0.72rem;color:var(--text-muted)">₹350 · Thali</div>
+                                    </div><span class="popular-item-orders">32 orders</span>
+                                </div>
+                                <div class="popular-item"><span class="popular-item-rank">4</span><img
+                                        src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=80"
+                                        class="popular-item-img" alt="Mango Lassi">
+                                    <div>
+                                        <div style="font-weight:600;font-size:0.85rem">Mango Lassi</div>
+                                        <div style="font-size:0.72rem;color:var(--text-muted)">₹90 · Beverages</div>
+                                    </div><span class="popular-item-orders">28 orders</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORDERS SECTION -->
+        <div id="section-orders" style="display:none;padding:28px">
+            <div style="display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap">
+                <input type="text" class="form-control" placeholder="🔍 Search orders..." style="max-width:300px"
+                    id="order-search" oninput="filterOrders(this.value)">
+                <select class="form-control" style="width:160px" id="order-status-filter" onchange="filterOrders()">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="preparing">Preparing</option>
+                    <option value="out_for_delivery">Out for Delivery</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+                <select class="form-control" style="width:140px">
+                    <option>All Types</option>
+                    <option>Delivery</option>
+                    <option>Takeaway</option>
+                    <option>Dine-In</option>
+                </select>
+            </div>
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <div class="admin-card-title">All Orders</div><span id="orders-count"
+                        style="font-size:0.8rem;color:var(--text-muted)"></span>
+                </div>
+                <div style="overflow-x:auto">
+                    <table class="orders-table" id="all-orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Amount</th>
+                                <th>Type</th>
+                                <th>Payment</th>
+                                <th>Status</th>
+                                <th>Time</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="all-orders-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- MENU SECTION -->
+        <div id="section-menu" style="display:none;padding:28px">
+            <div style="display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap">
+                <input type="text" class="form-control" placeholder="🔍 Search menu..." style="max-width:300px">
+                <button class="btn btn-primary" onclick="showSection('add-item')">➕ Add New Item</button>
+            </div>
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <div class="admin-card-title">Menu Items</div>
+                </div>
+                <div style="overflow-x:auto">
+                    <table class="orders-table" id="menu-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Rating</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="menu-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADD ITEM SECTION -->
+        <div id="section-add-item" style="display:none;padding:28px">
+            <div style="max-width:700px">
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <div class="admin-card-title">➕ Add Menu Item</div>
+                    </div>
+                    <div style="padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                        <div class="form-group" style="grid-column:1/-1"><label class="form-label">Item Name
+                                *</label><input type="text" id="new-name" class="form-control"
+                                placeholder="e.g. Dal Makhani"></div>
+                        <div class="form-group"><label class="form-label">Category *</label><select id="new-cat"
+                                class="form-control">
+                                <option>Starters</option>
+                                <option>Dal & Curries</option>
+                                <option>Paneer Specials</option>
+                                <option>Non-Veg Specials</option>
+                                <option>Tandoor</option>
+                                <option>Breads</option>
+                                <option>Rice & Biryani</option>
+                                <option>Thali</option>
+                                <option>Desserts</option>
+                                <option>Beverages</option>
+                            </select></div>
+                        <div class="form-group"><label class="form-label">Price (₹) *</label><input type="number"
+                                id="new-price" class="form-control" placeholder="220"></div>
+                        <div class="form-group"><label class="form-label">Preparation Time (min)</label><input
+                                type="number" id="new-prep" class="form-control" placeholder="20"></div>
+                        <div class="form-group"><label class="form-label">Spice Level</label><select id="new-spice"
+                                class="form-control">
+                                <option>Mild</option>
+                                <option>Medium</option>
+                                <option>Hot</option>
+                                <option>Extra Hot</option>
+                            </select></div>
+                        <div class="form-group"><label class="form-label">Serving Size</label><input type="text"
+                                id="new-serving" class="form-control" placeholder="e.g. 2 persons"></div>
+                        <div class="form-group" style="grid-column:1/-1"><label class="form-label">Description
+                                *</label><textarea id="new-desc" class="form-control" rows="3"
+                                placeholder="Describe this dish..."></textarea></div>
+                        <div class="form-group" style="grid-column:1/-1"><label class="form-label">Image
+                                URL</label><input type="url" id="new-img" class="form-control"
+                                placeholder="https://...or upload file"></div>
+                        <div style="display:flex;gap:12px;flex-wrap:wrap">
+                            <label
+                                style="display:flex;align-items:center;gap:6px;font-size:0.85rem;cursor:pointer"><input
+                                    type="checkbox" id="new-veg" style="accent-color:var(--gold)"> Vegetarian</label>
+                            <label
+                                style="display:flex;align-items:center;gap:6px;font-size:0.85rem;cursor:pointer"><input
+                                    type="checkbox" id="new-featured" style="accent-color:var(--gold)"> Featured</label>
+                            <label
+                                style="display:flex;align-items:center;gap:6px;font-size:0.85rem;cursor:pointer"><input
+                                    type="checkbox" id="new-available" checked style="accent-color:var(--gold)">
+                                Available</label>
+                        </div>
+                        <div style="grid-column:1/-1;display:flex;gap:12px">
+                            <button class="btn btn-primary" onclick="saveMenuItem()">💾 Save Item</button>
+                            <button class="btn btn-ghost" onclick="showSection('menu')">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESERVATIONS SECTION -->
+        <div id="section-reservations" style="display:none;padding:28px">
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <div class="admin-card-title">📅 Reservations</div>
+                </div>
+                <div style="overflow-x:auto">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Res #</th>
+                                <th>Guest</th>
+                                <th>Date & Time</th>
+                                <th>Party</th>
+                                <th>Area</th>
+                                <th>Occasion</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservations-body">
+                            <tr>
+                                <td>#RES1234</td>
+                                <td>Priya Sharma<br><small style="color:var(--text-muted)">+91 98765 00001</small></td>
+                                <td>Dec 20, 2024 · 7:30 PM</td>
+                                <td>4 guests</td>
+                                <td>Rooftop</td>
+                                <td>Birthday 🎂</td>
+                                <td><span class="status-pill status-confirmed">Confirmed</span></td>
+                                <td><button class="btn btn-ghost btn-sm">✏️</button></td>
+                            </tr>
+                            <tr>
+                                <td>#RES1235</td>
+                                <td>Rohit Malhotra<br><small style="color:var(--text-muted)">+91 98765 00002</small>
+                                </td>
+                                <td>Dec 20, 2024 · 8:00 PM</td>
+                                <td>2 guests</td>
+                                <td>Indoor</td>
+                                <td>Date Night ❤️</td>
+                                <td><span class="status-pill status-pending">Pending</span></td>
+                                <td><button class="btn btn-ghost btn-sm">✏️</button></td>
+                            </tr>
+                            <tr>
+                                <td>#RES1236</td>
+                                <td>Gurpreet Singh<br><small style="color:var(--text-muted)">+91 98765 00003</small>
+                                </td>
+                                <td>Dec 21, 2024 · 1:00 PM</td>
+                                <td>6 guests</td>
+                                <td>Private</td>
+                                <td>Family 👨‍👩‍👧‍👦</td>
+                                <td><span class="status-pill status-confirmed">Confirmed</span></td>
+                                <td><button class="btn btn-ghost btn-sm">✏️</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- KITCHEN SECTION -->
+                <div id="section-kitchen" style="display:none;padding:28px">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <div class="admin-card-title">👨‍🍳 Kitchen View</div>
+                        </div>
+                        <div style="padding:40px;text-align:center">
+                            <div style="font-size:3rem;margin-bottom:16px">🍳</div>
+                            <h3>Kitchen Display System</h3>
+                            <p style="color:var(--text-muted);margin-top:8px">Real-time order tracking for chefs.
+                                Incoming orders will appear here automatically.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUBSCRIPTIONS SECTION -->
+                <div id="section-subscriptions" style="display:none;padding:28px">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <div class="admin-card-title">🍱 Tiffin Subscriptions</div>
+                        </div>
+                        <div style="padding:40px;text-align:center">
+                            <div style="font-size:3rem;margin-bottom:16px">🍱</div>
+                            <h3>Tiffin Management</h3>
+                            <p style="color:var(--text-muted);margin-top:8px">Manage and track daily tiffin subscribers
+                                and delivery routes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CUSTOMERS SECTION -->
+                <div id="section-customers" style="display:none;padding:28px">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <div class="admin-card-title">👥 Customer Database</div>
+                        </div>
+                        <div style="padding:40px;text-align:center">
+                            <div style="font-size:3rem;margin-bottom:16px">👥</div>
+                            <h3>Customer Management</h3>
+                            <p style="color:var(--text-muted);margin-top:8px">View customer history, loyalty points, and
+                                contact information.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REVIEWS SECTION -->
+                <div id="section-reviews" style="display:none;padding:28px">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <div class="admin-card-title">⭐ Review Management</div>
+                        </div>
+                        <div style="padding:40px;text-align:center">
+                            <div style="font-size:3rem;margin-bottom:16px">⭐</div>
+                            <h3>User Reviews</h3>
+                            <p style="color:var(--text-muted);margin-top:8px">Moderate reviews, respond to feedback, and
+                                analyze sentiment.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GALLERY SECTION -->
+                <div id="section-gallery" style="display:none;padding:28px">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <div class="admin-card-title">📸 Gallery Manager</div>
+                        </div>
+                        <div style="padding:40px;text-align:center">
+                            <div style="font-size:3rem;margin-bottom:16px">📸</div>
+                            <h3>Gallery Management</h3>
+                            <p style="color:var(--text-muted);margin-top:8px">Upload and manage photos for the website
+                                gallery.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SETTINGS SECTION -->
+                <div id="section-settings" style="display:none;padding:28px">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <div class="admin-card-title">⚙️ System Settings</div>
+                        </div>
+                        <div style="padding:40px;text-align:center">
+                            <div style="font-size:3rem;margin-bottom:16px">⚙️</div>
+                            <h3>General Settings</h3>
+                            <p style="color:var(--text-muted);margin-top:8px">Configure restaurant hours, contact info,
+                                and system preferences.</p>
+                        </div>
+                    </div>
+                </div>
+    </main>
+
+    <script src="../src/js/app.js"></script>
+    <script>
+        // Auth check
+        const u = Auth.getUser();
+        if (!u || u.role !== 'admin') { Toast.show('Access denied. Login as admin.', 'error'); setTimeout(() => window.location.href = '../src/pages/login.html?redirect=admin/dashboard.html', 1000); }
+        else { document.getElementById('sb-initial').textContent = u.name?.charAt(0) || 'A'; document.getElementById('sb-name').textContent = u.name || 'Admin'; }
+
+        function showSection(name) {
+            document.querySelectorAll('[id^="section-"]').forEach(s => s.style.display = 'none');
+            document.getElementById(`section-${name}`)?.removeAttribute('style');
+            document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+            document.querySelector(`.sidebar-link[onclick*="'${name}'"]`)?.classList.add('active');
+            document.getElementById('page-title').textContent = name.charAt(0).toUpperCase() + name.slice(1).replace(/-/g, ' ');
+            if (name === 'menu') renderMenuTable();
+            if (name === 'orders') renderAllOrders();
+        }
+
+        // Live clock
+        setInterval(() => { document.getElementById('live-time').textContent = new Date().toLocaleTimeString('en-IN'); }, 1000);
+
+        // Revenue chart
+        const REVENUE_DATA = [{ day: 'Mon', val: 8200 }, { day: 'Tue', val: 11500 }, { day: 'Wed', val: 9800 }, { day: 'Thu', val: 14200 }, { day: 'Fri', val: 18500 }, { day: 'Sat', val: 22000 }, { day: 'Sun', val: 15800 }];
+        const maxV = Math.max(...REVENUE_DATA.map(d => d.val));
+        document.getElementById('revenue-chart').innerHTML = REVENUE_DATA.map(d => `
+      <div class="bar-col">
+        <div class="bar" data-val="₹${(d.val / 1000).toFixed(1)}K" style="height:${(d.val / maxV) * 180}px"></div>
+        <div class="bar-label">${d.day}</div>
+      </div>`).join('');
+
+        // Stats (demo)
+        const DEMO_STATS = { orders: 47, revenue: 38420, customers: 2847, delivered: 38, preparing: 5, pending: 3, cancelled: 1 };
+        document.getElementById('stat-today-orders').textContent = DEMO_STATS.orders;
+        document.getElementById('stat-today-revenue').textContent = `₹${DEMO_STATS.revenue.toLocaleString()}`;
+        document.getElementById('stat-customers').textContent = DEMO_STATS.customers.toLocaleString();
+        document.getElementById('stat-delivered').textContent = DEMO_STATS.delivered;
+        document.getElementById('stat-preparing').textContent = DEMO_STATS.preparing;
+        document.getElementById('stat-pending').textContent = DEMO_STATS.pending;
+        document.getElementById('stat-cancelled').textContent = DEMO_STATS.cancelled;
+        document.getElementById('pending-count').textContent = DEMO_STATS.pending;
+
+        const SAMPLE_ORDERS = [
+            { num: 'SPR-1247', customer: 'Priya Sharma', phone: '98765 00001', items: 'Dal Makhani × 2, Naan × 4', amount: 660, type: 'delivery', payment: 'Razorpay', status: 'pending', time: '2 min ago' },
+            { num: 'SPR-1246', customer: 'Rohit Malhotra', phone: '98765 00002', items: 'Butter Chicken, Jeera Rice', amount: 440, type: 'takeaway', payment: 'COD', status: 'preparing', time: '18 min ago' },
+            { num: 'SPR-1245', customer: 'Anita Kapoor', phone: '98765 00003', items: 'Punjabi Thali × 2', amount: 700, type: 'dine-in', payment: 'UPI', status: 'delivered', time: '45 min ago' },
+            { num: 'SPR-1244', customer: 'Gurpreet Singh', phone: '98765 00004', items: 'Tandoori Chicken, Kulcha × 2, Lassi', amount: 650, type: 'delivery', payment: 'Razorpay', status: 'delivered', time: '1.5 hr ago' },
+            { num: 'SPR-1243', customer: 'Neha Bhatia', phone: '98765 00005', items: 'Palak Paneer, Butter Naan × 3', amount: 380, type: 'delivery', payment: 'COD', status: 'cancelled', time: '2 hr ago' },
+        ];
+
+        function renderRecentOrders() {
+            document.getElementById('recent-orders-body').innerHTML = SAMPLE_ORDERS.slice(0, 5).map(o => `
+        <tr>
+          <td style="font-weight:600;color:var(--gold)">#${o.num}</td>
+          <td>${o.customer}</td>
+          <td style="max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.items}</td>
+          <td style="color:var(--gold);font-weight:600">₹${o.amount}</td>
+          <td>${o.type}</td>
+          <td><span class="status-pill status-${o.status}">${o.status}</span></td>
+          <td><select style="background:var(--bg-card);border:1px solid var(--border-gold);border-radius:6px;padding:4px;font-size:0.75rem;color:var(--text-primary)" onchange="updateStatus('${o.num}',this.value)"><option>Update...</option><option value="confirmed">Confirm</option><option value="preparing">Preparing</option><option value="ready">Ready</option><option value="out_for_delivery">Out for delivery</option><option value="delivered">Delivered</option><option value="cancelled">Cancel</option></select></td>
+        </tr>`).join('');
+        }
+
+        function renderAllOrders() {
+            document.getElementById('all-orders-body').innerHTML = SAMPLE_ORDERS.map(o => `
+        <tr>
+          <td style="font-weight:600;color:var(--gold)">#${o.num}</td>
+          <td>${o.customer}<br><small style="color:var(--text-muted)">${o.phone}</small></td>
+          <td>${o.items}</td>
+          <td style="color:var(--gold);font-weight:600">₹${o.amount}</td>
+          <td>${o.type}</td>
+          <td>${o.payment}</td>
+          <td><span class="status-pill status-${o.status}">${o.status}</span></td>
+          <td style="color:var(--text-muted);font-size:0.78rem">${o.time}</td>
+          <td>
+            <div style="display:flex;gap:4px">
+              <button class="btn btn-ghost btn-sm" title="View">👁️</button>
+              <button class="btn btn-ghost btn-sm" title="Print">🖨️</button>
+              <select style="background:var(--bg-card);border:1px solid var(--border-gold);border-radius:6px;padding:4px;font-size:0.72rem;color:var(--text-primary)" onchange="updateStatus('${o.num}',this.value)"><option>Update</option><option value="confirmed">Confirm</option><option value="preparing">Preparing</option><option value="delivered">Delivered</option><option value="cancelled">Cancel</option></select>
+            </div>
+          </td>
+        </tr>`).join('');
+            document.getElementById('orders-count').textContent = `${SAMPLE_ORDERS.length} orders`;
+        }
+
+        const MENU_ITEMS_ADMIN = [
+            { name: 'Dal Makhani', cat: 'Dal & Curries', price: 220, available: true, veg: true, rating: 4.9 },
+            { name: 'Butter Chicken', cat: 'Non-Veg', price: 320, available: true, veg: false, rating: 4.8 },
+            { name: 'Amritsari Kulcha', cat: 'Breads', price: 80, available: true, veg: true, rating: 4.7 },
+            { name: 'Paneer Tikka', cat: 'Starters', price: 280, available: false, veg: true, rating: 4.8 },
+            { name: 'Mango Lassi', cat: 'Beverages', price: 90, available: true, veg: true, rating: 4.7 },
+        ];
+
+        function renderMenuTable() {
+            document.getElementById('menu-table-body').innerHTML = MENU_ITEMS_ADMIN.map((m, i) => `
+        <tr>
+          <td><img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=60" style="width:50px;height:50px;border-radius:8px;object-fit:cover"></td>
+          <td style="font-weight:600;color:var(--text-primary)">${m.name} ${m.veg ? '🌿' : '🍗'}</td>
+          <td><span style="background:var(--bg-glass);padding:4px 8px;border-radius:50px;font-size:0.75rem">${m.cat}</span></td>
+          <td style="color:var(--gold);font-weight:700">₹${m.price}</td>
+          <td><label style="cursor:pointer"><input type="checkbox" ${m.available ? 'checked' : ''} style="accent-color:var(--gold)" onchange="toggleAvail(${i},this.checked)"> ${m.available ? 'Available' : 'Unavailable'}</label></td>
+          <td style="color:var(--gold)">★ ${m.rating}</td>
+          <td><div style="display:flex;gap:4px"><button class="btn btn-ghost btn-sm">✏️</button><button class="btn btn-ghost btn-sm" style="color:var(--crimson)">🗑️</button></div></td>
+        </tr>`).join('');
+        }
+
+        function updateStatus(orderNum, status) {
+            if (!status || status === 'Update...' || status === 'Update') return;
+            Toast.show(`Order #${orderNum} updated to ${status}`, 'success');
+        }
+
+        function toggleAvail(i, val) {
+            MENU_ITEMS_ADMIN[i].available = val;
+            Toast.show(`${MENU_ITEMS_ADMIN[i].name} marked as ${val ? 'Available' : 'Unavailable'}`, 'info');
+        }
+
+        async function saveMenuItem() {
+            const name = document.getElementById('new-name').value.trim();
+            const price = document.getElementById('new-price').value;
+            if (!name || !price) { Toast.show('Please fill name and price', 'error'); return; }
+            Toast.show(`✅ ${name} added to menu!`, 'success');
+            showSection('menu');
+        }
+
+        function filterOrders(val) { /* Client-side filter logic */ }
+        function refreshData() { Toast.show('Data refreshed', 'info'); }
+        function toggleNotifications() { Toast.show('No new notifications', 'info'); }
+
+        renderRecentOrders();
+    </script>
+</body>
+
+</html>
